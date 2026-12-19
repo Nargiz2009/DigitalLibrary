@@ -11,7 +11,6 @@ public class Book {
         this.available = true;
     }
 
-    // Конструктор с параметрами
     public Book(String title, String author, int year, String isbn) {
         this.title = title;
         this.author = author;
