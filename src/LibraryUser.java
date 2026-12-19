@@ -19,18 +19,15 @@ public class LibraryUser {
         this.borrowedBooks = new ArrayList<>();
     }
 
-    // Getters
     public String getName() { return name; }
     public int getUserId() { return userId; }
     public int getMaxBooks() { return maxBooks; }
     public ArrayList<Book> getBorrowedBooks() { return borrowedBooks; }
 
-    // Setters
     public void setName(String name) { this.name = name; }
     public void setUserId(int userId) { this.userId = userId; }
     public void setMaxBooks(int maxBooks) { this.maxBooks = maxBooks; }
 
-    // Взять книгу
     public boolean borrowBook(Book book) {
         if (borrowedBooks.size() >= maxBooks) {
             System.out.println(name + " достиг лимита книг.");
@@ -45,7 +42,6 @@ public class LibraryUser {
         return true;
     }
 
-    // Вернуть книгу
     public boolean returnBook(Book book) {
         if (borrowedBooks.remove(book)) {
             book.setAvailable(true);
@@ -54,7 +50,6 @@ public class LibraryUser {
         return false;
     }
 
-    // Сравнить пользователей по количеству книг
     public boolean hasMoreBooksThan(LibraryUser other) {
         return this.borrowedBooks.size() > other.borrowedBooks.size();
     }

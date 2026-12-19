@@ -19,20 +19,17 @@ public class Library {
         this.users = new ArrayList<>();
     }
 
-    // Getters
     public String getName() { return name; }
     public String getAddress() { return address; }
     public ArrayList<Book> getBooks() { return books; }
-    public ArrayList<LibraryUser> getUsers() { return users; }
+    public ArrayList<LibraryUser> getUsers() { return users;
 
-    // Setters
     public void setName(String name) { this.name = name; }
     public void setAddress(String address) { this.address = address; }
 
     public void addBook(Book book) { books.add(book); }
     public void registerUser(LibraryUser user) { users.add(user); }
 
-    // Поиск книги по названию
     public Book findBookByTitle(String title) {
         for (Book b : books) {
             if (b.getTitle().equalsIgnoreCase(title)) {
@@ -42,7 +39,6 @@ public class Library {
         return null;
     }
 
-    // Выдать книгу пользователю
     public boolean lendBook(String title, LibraryUser user) {
         Book book = findBookByTitle(title);
         if (book == null) {
