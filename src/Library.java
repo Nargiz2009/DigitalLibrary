@@ -1,31 +1,15 @@
-
 import java.util.ArrayList;
 
 public class Library {
     private String name;
     private String address;
-    private ArrayList<Book> books;
-    private ArrayList<LibraryUser> users;
-
-    public Library() {
-        this.books = new ArrayList<>();
-        this.users = new ArrayList<>();
-    }
+    private ArrayList<Book> books = new ArrayList<>();
+    private ArrayList<LibraryUser> users = new ArrayList<>();
 
     public Library(String name, String address) {
         this.name = name;
         this.address = address;
-        this.books = new ArrayList<>();
-        this.users = new ArrayList<>();
     }
-
-    public String getName() { return name; }
-    public String getAddress() { return address; }
-    public ArrayList<Book> getBooks() { return books; }
-    public ArrayList<LibraryUser> getUsers() { return users;
-
-    public void setName(String name) { this.name = name; }
-    public void setAddress(String address) { this.address = address; }
 
     public void addBook(Book book) { books.add(book); }
     public void registerUser(LibraryUser user) { users.add(user); }
@@ -49,15 +33,15 @@ public class Library {
     }
 
     public void printAllBooks() {
-        System.out.println("Книги в библиотеке \"" + name + "\":");
+        System.out.println("Книги в библиотеке " + name + ":");
         for (Book b : books) {
-            System.out.println("  " + b);
+            System.out.println(b);
         }
     }
 
     @Override
     public String toString() {
-        return "Library{name='" + name + "', address='" + address
-                + "', books=" + books.size() + ", users=" + users.size() + "}";
+        return name + ", " + address + ", книг: " + books.size()
+                + ", читателей: " + users.size();
     }
 }
