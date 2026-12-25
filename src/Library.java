@@ -1,47 +1,41 @@
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class Library {
-    private String name;
-    private String address;
-    private ArrayList<Book> books = new ArrayList<>();
-    private ArrayList<LibraryUser> users = new ArrayList<>();
+    private final List<LibraryItem> items = new ArrayList<>();
 
-    public Library(String name, String address) {
-        this.name = name;
-        this.address = address;
+    public void addItem(LibraryItem item) {
+        if (!items.contains(item)) items.add(item); // contains uses equals
     }
 
-    public void addBook(Book book) { books.add(book); }
-    public void registerUser(LibraryUser user) { users.add(user); }
+    public List<LibraryItem> getAll() { return new ArrayList<>(items); }
 
-    public Book findBookByTitle(String title) {
-        for (Book b : books) {
-            if (b.getTitle().equalsIgnoreCase(title)) {
-                return b;
-            }
+    public List<LibraryItem> searchByTitle(String text) {
+        List<LibraryItem> result = new ArrayList<>();
+        for (LibraryItem i : items) {
+            if (i.getTitle().toLowerCase().contains(text.toLowerCase())) result.add(i);
         }
-        return null;
+        return result;
     }
 
-    public boolean lendBook(String title, LibraryUser user) {
-        Book book = findBookByTitle(title);
-        if (book == null) {
-            System.out.println("Книга не найдена: " + title);
-            return false;
+    public List<LibraryItem> filterAvailable() {
+        List<LibraryItem> result = new ArrayList<>();
+        for (LibraryItem i : items) {
+            if (i.isAvailable()) result.add(i);
         }
-        return user.borrowBook(book);
+        return result;
     }
 
-    public void printAllBooks() {
-        System.out.println("Книги в библиотеке " + name + ":");
-        for (Book b : books) {
-            System.out.println(b);
-        }
+    public List<LibraryItem> sortByTitle() {
+        List<LibraryItem> result = getAll();
+        result.sort(Comparator.comparing(LibraryItem::getTitle));
+        return result;
     }
 
-    @Override
-    public String toString() {
-        return name + ", " + address + ", книг: " + books.size()
-                + ", читателей: " + users.size();
+    public List<LibraryItem> sortByYear() {
+        List<LibraryItem> result = getAll();
+        result.sort(Comparator.comparingInt(LibraryItem::getYear));
+        return result;
     }
 }

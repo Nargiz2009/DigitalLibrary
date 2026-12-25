@@ -1,40 +1,46 @@
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
-public class LibraryUser {
-    private String name;
-    private int userId;
-    private ArrayList<Book> borrowedBooks = new ArrayList<>();
+public abstract class LibraryUser {
+    private final String userId;
+    private final String name;
+    private final List<LibraryItem> borrowed = new ArrayList<>();
 
-    public LibraryUser(String name, int userId) {
-        this.name = name;
+    public LibraryUser(String userId, String name) {
         this.userId = userId;
+        this.name = name;
     }
 
-    public String getName() { return name; }
-    public int getUserId() { return userId; }
+    public String getUserId() { return userId; }
+    public abstract int getBorrowLimit();
 
-    public boolean borrowBook(Book book) {
-        if (!book.isAvailable()) {
-            System.out.println("Книга уже выдана: " + book.getTitle());
-            return false;
-        }
-        book.setAvailable(false);
-        borrowedBooks.add(book);
-        System.out.println(name + " взял(а) книгу: " + book.getTitle());
+    public boolean borrow(LibraryItem item) {
+        if (!item.isAvailable() || borrowed.size() >= getBorrowLimit()) return false;
+        borrowed.add(item);
+        item.setAvailable(false);
         return true;
     }
 
-    public boolean returnBook(Book book) {
-        if (!borrowedBooks.remove(book)) {
-            return false;
-        }
-        book.setAvailable(true);
-        System.out.println(name + " вернул(а) книгу: " + book.getTitle());
+    public boolean giveBack(LibraryItem item) {
+        if (!borrowed.remove(item)) return false;
+        item.setAvailable(true);
         return true;
     }
 
     @Override
     public String toString() {
-        return name + " (ID " + userId + "), книг на руках: " + borrowedBooks.size();
+        return getClass().getSimpleName() + " " + name + ", borrowed: "
+                + borrowed.size() + "/" + getBorrowLimit();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        return userId.equals(((LibraryUser) o).userId);
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(userId); }
 }
